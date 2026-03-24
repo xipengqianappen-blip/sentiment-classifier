@@ -33,6 +33,7 @@ def train_one_epoch(model, dataloader, optimizer, scheduler, device, criterion):
         attention_mask = batch["attention_mask"].to(device)
         labels = batch["label"].to(device)
 
+        optimizer.zero_grad()
         outputs = model(input_ids, attention_mask)
         loss = criterion(outputs, labels)
 
@@ -54,6 +55,7 @@ def validate(model, dataloader, device, criterion):
     Returns:
         average validation loss, accuracy
     """
+    model.eval()
     total_loss = 0.0
     correct = 0
     total = 0
@@ -134,6 +136,7 @@ def train(model, train_dataset, val_dataset, config, device):
         if val_accuracy > best_val_accuracy:
             best_val_accuracy = val_accuracy
             save_path = os.path.join(output_dir, "best_model")
+            os.makedirs(save_path, exist_ok=True)
             torch.save(model.state_dict(), os.path.join(save_path, "model.pt"))
             print(f"  -> Saved best model (acc={best_val_accuracy:.4f})")
 
