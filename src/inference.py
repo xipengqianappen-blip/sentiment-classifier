@@ -33,6 +33,7 @@ class SentimentPredictor:
         )
         self.model.load_state_dict(state_dict)
         self.model.to(self.device)
+        self.model.eval()
 
     def predict(self, text):
         """
