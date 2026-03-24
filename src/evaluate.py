@@ -67,7 +67,7 @@ def evaluate_model(model, dataset, device, batch_size=32):
 
     metrics = {
         "accuracy": accuracy_score(labels, preds),
-        "precision": precision_score(labels, preds, average="micro"),
+        "precision": precision_score(labels, preds, average="binary"),
         "recall": recall_score(labels, preds, average="binary"),
         "f1": f1_score(labels, preds, average="binary"),
         "confusion_matrix": confusion_matrix(labels, preds).tolist(),
