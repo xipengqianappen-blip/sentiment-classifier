@@ -44,6 +44,7 @@ class SentimentPredictor:
         Returns:
             dict with 'label', 'confidence', 'probabilities'
         """
+        self.model.eval()
         encoding = self.tokenizer(
             text,
             max_length=self.max_length,
